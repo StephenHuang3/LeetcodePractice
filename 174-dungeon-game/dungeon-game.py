@@ -6,7 +6,7 @@ class Solution:
         R, C = len(dungeon), len(dungeon[0])
         
         dungeon[-1][-1] = max(1, -1 * dungeon[-1][-1] + 1)
-        print(dungeon)
+        # print(dungeon)
         for c in range(C - 2, -1, -1):
             print("c", c)
             if dungeon[-1][c] > 0:
@@ -14,7 +14,7 @@ class Solution:
             else:
                 dungeon[-1][c] = dungeon[-1][c + 1] + -1 * dungeon[-1][c]
 
-        print(dungeon)
+        # print(dungeon)
 
         for r in range(R - 2, -1, -1):
             for c in range(C - 1, -1, -1):
@@ -24,5 +24,5 @@ class Solution:
                 else:
                     dungeon[r][c] = min_nei + -1 * dungeon[r][c]
 
-        print(dungeon)
+        # print(dungeon)
         return dungeon[0][0]
